@@ -15,7 +15,6 @@ from leffa_utils.utils import resize_and_center, get_agnostic_mask_hd, get_agnos
 
 
 class LeffaVirtualTryOn:
-    """Original Leffa virtual try-on (same steps as app.py, without the Gradio UI)."""
 
     CHECKPOINTS = {
         "viton_hd": "virtual_tryon.pth",
@@ -96,8 +95,6 @@ class LeffaVirtualTryOn:
         })
         inference = self._get_vt_inference(vt_model_type)
 
-        # The pipeline draws its initial noise from the global RNG and ignores `seed`,
-        # so seed it here to make results repeatable.
         torch.manual_seed(seed)
         result = inference(
             data,
